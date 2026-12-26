@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pickle
+from collections.abc import Callable
 from typing import Any
 
 import chromadb
@@ -41,14 +42,27 @@ def rrf_merge(rank_lists: list[list[str]], k: int = 60) -> list[str]:
     return [item_id for item_id, _ in sorted(scores.items(), key=lambda pair: pair[1], reverse=True)]
 
 
-def retrieve(query: str, *, use_rerank: bool = True) -> list[dict[str, Any]]:
+def retrieve(
+    query: str,
+    *,
+    use_rerank: bool = True,
+    on_progress: Callable[[str, float], None] | None = None,
+) -> list[dict[str, Any]]:
+    def report(message: str, value: float) -> None:
+        if on_progress:
+            on_progress(message, value)
+
+    report("Opening the book index", 0.18)
     collection, store = load_store()
     children = {item["child_id"]: item for item in store["children"]}
     parents = store["parents"]
     hints = hinted_chapters(query)
+    report("Rewriting the search query", 0.26)
     query = rewrite_query(query)
 
+    report("Embedding the question", 0.36)
     query_vec = embed_texts([query])[0]
+    report("Retrieving passages from the book", 0.48)
     dense = collection.query(query_embeddings=[query_vec], n_results=DENSE_K)
     dense_ids = dense.get("ids", [[]])[0]
 
@@ -56,6 +70,7 @@ def retrieve(query: str, *, use_rerank: bool = True) -> list[dict[str, Any]]:
     ranked = sorted(range(len(bm25_scores)), key=lambda idx: bm25_scores[idx], reverse=True)[:BM25_K]
     bm25_ids = [store["children"][idx]["child_id"] for idx in ranked]
 
+    report("Combining dense and keyword results", 0.58)
     fused_ids = rrf_merge([dense_ids, bm25_ids])[:FUSED_K]
     candidates = []
     seen_parents: set[str] = set()
@@ -71,6 +86,7 @@ def retrieve(query: str, *, use_rerank: bool = True) -> list[dict[str, Any]]:
 
     query_tokens = set(tokenize(query))
     if use_rerank and candidates:
+        report("Reranking the best passages", 0.70)
         parent_embeddings = store.get("parent_embeddings") or {}
         missing = [item["parent"] for item in candidates if item["parent"]["parent_id"] not in parent_embeddings]
         if missing:
@@ -94,6 +110,7 @@ def retrieve(query: str, *, use_rerank: bool = True) -> list[dict[str, Any]]:
         for rank, item in enumerate(candidates):
             item["score"] = 1.0 / (rank + 1)
 
+    report("Selecting the passages for the answer", 0.82)
     selected: list[dict[str, Any]] = []
     seen: set[str] = set()
     budget = 0

@@ -30,8 +30,20 @@ if prompt:
     with st.chat_message("user"):
         st.write(prompt)
     with st.chat_message("assistant"):
-        with st.spinner("Director Indra is reading the book..."):
-            result = answer_question(prompt, st.session_state.history)
+        progress = st.progress(0.0, text="Reading the question...")
+
+        def on_progress(message: str, value: float) -> None:
+            clamped = min(max(value, 0.0), 1.0)
+            progress.progress(clamped, text=message)
+
+        try:
+            result = answer_question(
+                prompt,
+                st.session_state.history,
+                on_progress=on_progress,
+            )
+        finally:
+            progress.empty()
         st.write(result["answer"])
         if result["passages"]:
             with st.expander("Retrieved passages"):

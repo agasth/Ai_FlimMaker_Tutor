@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
 from src.ollama_client import chat
@@ -53,17 +54,26 @@ def contextualize(question: str, history: list[dict[str, str]]) -> str:
 def answer_question(
     question: str,
     history: list[dict[str, str]] | None = None,
+    on_progress: Callable[[str, float], None] | None = None,
 ) -> dict[str, Any]:
+    def report(message: str, value: float) -> None:
+        if on_progress:
+            on_progress(message, value)
+
     history = history or []
+    report("Reading the question", 0.06)
     mode = classify_mode(question)
-    passages = retrieve(contextualize(question, history))
+    report("Preparing the follow-up", 0.12)
+    passages = retrieve(contextualize(question, history), on_progress=on_progress)
     if not passages:
+        report("No grounded passage found", 1.0)
         return {
             "mode": mode,
             "answer": "I could not find a grounded passage in The Anatomy of Story for that question.",
             "passages": [],
         }
 
+    report("Writing the answer", 0.90)
     context = format_context(passages)
     messages: list[dict[str, str]] = [{"role": "system", "content": SYSTEM_PROMPT}]
     for turn in history[-6:]:
@@ -80,4 +90,5 @@ def answer_question(
         }
     )
     reply = chat(messages, temperature=0.3)
+    report("Answer ready", 1.0)
     return {"mode": mode, "answer": reply, "passages": passages}
