@@ -1,0 +1,19 @@
+# Local book and extracted knowledge base.
+# The PDF and the cleaned book text stay on each device.
+book/*.pdf
+data/processed/
+data/chroma/
+data/page_images/
+data/bm25.pkl
+data/models/
+
+# Generated eval output
+eval/hit_at_6.json
+
+# Python and local tooling
+__pycache__/
+*.pyc
+.venv/
+venv/
+.streamlit/
+.DS_Store

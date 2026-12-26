@@ -1,0 +1,158 @@
+[
+  {
+    "id": "q01",
+    "chapter": 1,
+    "question": "How does Truby define a story in the opening chapter?",
+    "must_include_any": ["speaker", "listener", "wanted", "desire"]
+  },
+  {
+    "id": "q02",
+    "chapter": 1,
+    "question": "Why does the book say three-act structure and rising action are weak tools for writers?",
+    "must_include_any": ["three-act", "rising action", "practical"]
+  },
+  {
+    "id": "q03",
+    "chapter": 2,
+    "question": "What is a premise, and what should a premise line contain?",
+    "must_include_any": ["premise", "sentence", "character"]
+  },
+  {
+    "id": "q04",
+    "chapter": 2,
+    "question": "What is a designing principle?",
+    "must_include_any": ["designing principle"]
+  },
+  {
+    "id": "q05",
+    "chapter": 3,
+    "question": "What are the seven key story structure steps?",
+    "must_include_any": ["weakness", "desire", "opponent", "self-revelation", "equilibrium"]
+  },
+  {
+    "id": "q06",
+    "chapter": 3,
+    "question": "What is the difference between a psychological need and a moral need?",
+    "must_include_any": ["psychological", "moral need"]
+  },
+  {
+    "id": "q07",
+    "chapter": 4,
+    "question": "What is a character web?",
+    "must_include_any": ["character web", "opposition"]
+  },
+  {
+    "id": "q08",
+    "chapter": 4,
+    "question": "How is a fake-ally opponent different from an ally?",
+    "must_include_any": ["fake-ally", "ally", "opponent"]
+  },
+  {
+    "id": "q09",
+    "chapter": 5,
+    "question": "What does Truby mean by moral argument?",
+    "must_include_any": ["moral argument", "theme"]
+  },
+  {
+    "id": "q10",
+    "chapter": 5,
+    "question": "Why can a story feel preachy?",
+    "must_include_any": ["preachy", "moral", "plot"]
+  },
+  {
+    "id": "q11",
+    "chapter": 6,
+    "question": "What is a story world, and why does it matter?",
+    "must_include_any": ["story world", "arena"]
+  },
+  {
+    "id": "q12",
+    "chapter": 6,
+    "question": "How is the story world connected to the designing principle?",
+    "must_include_any": ["designing principle", "story world"]
+  },
+  {
+    "id": "q13",
+    "chapter": 7,
+    "question": "What is a symbol web?",
+    "must_include_any": ["symbol"]
+  },
+  {
+    "id": "q14",
+    "chapter": 7,
+    "question": "How should a writer repeat a symbol without making it obvious?",
+    "must_include_any": ["symbol", "repeat"]
+  },
+  {
+    "id": "q15",
+    "chapter": 8,
+    "question": "How is plot different from story?",
+    "must_include_any": ["plot", "story"]
+  },
+  {
+    "id": "q16",
+    "chapter": 8,
+    "question": "What are the twenty-two story structure steps?",
+    "must_include_any": ["twenty-two", "22", "revelation"]
+  },
+  {
+    "id": "q17",
+    "chapter": 8,
+    "question": "Walk through the twenty-two steps as applied to The Godfather.",
+    "must_include_any": ["Godfather", "Michael"]
+  },
+  {
+    "id": "q18",
+    "chapter": 8,
+    "question": "What is a revelation in plot construction?",
+    "must_include_any": ["revelation"]
+  },
+  {
+    "id": "q19",
+    "chapter": 9,
+    "question": "What is a scene weave?",
+    "must_include_any": ["scene weave", "scene"]
+  },
+  {
+    "id": "q20",
+    "chapter": 9,
+    "question": "How does the Scene Weave chapter use The Empire Strikes Back as a teaching example?",
+    "must_include_any": ["Empire", "scene"]
+  },
+  {
+    "id": "q21",
+    "chapter": 9,
+    "question": "What belongs in a scene list and twenty-two-step tags?",
+    "must_include_any": ["scene list", "tag"]
+  },
+  {
+    "id": "q22",
+    "chapter": 10,
+    "question": "What two requirements determine a well-constructed scene?",
+    "must_include_any": ["hero", "ministory", "scene"]
+  },
+  {
+    "id": "q23",
+    "chapter": 10,
+    "question": "What is symphonic dialogue?",
+    "must_include_any": ["dialogue", "symphonic"]
+  },
+  {
+    "id": "q24",
+    "chapter": 10,
+    "question": "How does the book analyze the opening scene of The Godfather?",
+    "must_include_any": ["Godfather", "dialogue"]
+  },
+  {
+    "id": "q25",
+    "chapter": 11,
+    "question": "What does the last chapter say about an arbitrary ending?",
+    "must_include_any": ["arbitrary", "end", "plot"]
+  },
+  {
+    "id": "q26",
+    "chapter": 4,
+    "question": "Apply the character web: my hero wants respect, my opponent wants control, and my ally wants safety. How should I set them in opposition?",
+    "must_include_any": ["opponent", "ally", "weakness"]
+  }
+]
