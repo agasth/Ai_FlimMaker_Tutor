@@ -23,20 +23,27 @@ def chat(
     messages: list[dict[str, Any]],
     *,
     temperature: float = 0.3,
-    images: list[str] | None = None,
+    images: list[str] | list[bytes] | None = None,
+    schema: dict[str, Any] | None = None,
+    max_tokens: int | None = None,
 ) -> str:
     payload_messages = [dict(message) for message in messages]
     if images:
         payload_messages[-1]["images"] = images
-    response = ollama.chat(
-        model=CHAT_MODEL,
-        messages=payload_messages,
-        options={
+    request: dict[str, Any] = {
+        "model": CHAT_MODEL,
+        "messages": payload_messages,
+        "options": {
             "temperature": temperature,
             "num_ctx": CONTEXT_TOKENS,
         },
-        think=False,
-    )
+        "think": False,
+    }
+    if max_tokens is not None:
+        request["options"]["num_predict"] = max_tokens
+    if schema is not None:
+        request["format"] = schema
+    response = ollama.chat(**request)
     message = response.get("message") or {}
     return (message.get("content") or "").strip()
 

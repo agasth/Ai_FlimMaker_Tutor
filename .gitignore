@@ -9,6 +9,7 @@ data/models/
 
 # Generated eval output
 eval/hit_at_6.json
+eval/answer_quality.json
 
 # Python and local tooling
 __pycache__/
